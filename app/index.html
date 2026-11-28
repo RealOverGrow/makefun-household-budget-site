@@ -5,171 +5,175 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>RumahBudget — Household Budget Planner</title>
 <style>
-* { box-sizing: border-box; }
-body { margin: 0; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; background: #f0fdf4; color: #111827; }
-a { color: #15803d; }
-header { background: #14532d; color: #fff; padding: 22px 20px; }
-header h1 { margin: 0; font-size: 30px; }
-header h1 span { color: #fbbf24; }
-header p { margin: 6px 0 0; color: #bbf7d0; max-width: 820px; }
-nav { display: flex; flex-wrap: wrap; gap: 8px; padding: 12px 20px; background: #fff; border-bottom: 1px solid #e5e7eb; position: sticky; top: 0; }
-nav a { color: #111827; text-decoration: none; padding: 6px 12px; border-radius: 999px; background: #e5e7eb; font-size: 14px; }
-nav a.active { background: #14532d; color: #fff; font-weight: 700; }
-main { max-width: 1080px; margin: 0 auto; padding: 20px; }
-.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 14px; margin-bottom: 20px; }
-.card { background: #fff; border: 1px solid #e5e7eb; border-radius: 12px; padding: 16px; }
-.card b { font-size: 24px; color: #14532d; }
-.card span { display: block; color: #6b7280; font-size: 13px; margin-top: 4px; }
-.panel { background: #fff; border: 1px solid #e5e7eb; border-radius: 12px; padding: 20px; margin-bottom: 20px; }
-.panel h2 { margin: 0 0 6px; font-size: 20px; }
-.panel p.src { color: #6b7280; font-size: 13px; }
-label { display: block; font-size: 14px; margin: 12px 0 4px; font-weight: 600; }
-input[type=number], input[type=text], select { width: 100%; padding: 10px 12px; border: 1px solid #d1d5db; border-radius: 8px; font-size: 15px; }
-input[type=range] { width: 100%; }
-.row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
-@media (max-width: 700px) { .row { grid-template-columns: 1fr; } }
-.bar-row { display: flex; align-items: center; gap: 10px; margin: 8px 0; font-size: 14px; }
-.bar-row label { width: 130px; flex-shrink: 0; margin: 0; font-weight: 400; }
-.bar { height: 18px; background: #16a34a; border-radius: 4px; }
-.bar.warn { background: #ea580c; }
-table { width: 100%; border-collapse: collapse; font-size: 15px; }
-th, td { text-align: left; padding: 9px 8px; border-bottom: 1px solid #e5e7eb; }
-th { background: #f3f4f6; }
-.verdict { padding: 12px 16px; border-radius: 10px; font-weight: 700; margin-top: 12px; }
-.good { background: #dcfce7; color: #14532d; }
-.warn { background: #ffedd5; color: #7c2d12; }
-.bad { background: #fee2e2; color: #7f1d1d; }
-.btn { display: inline-block; background: #14532d; color: #fff; font-weight: 700; padding: 10px 18px; border-radius: 8px; text-decoration: none; border: 0; cursor: pointer; font-size: 15px; }
-footer { max-width: 1080px; margin: 0 auto; padding: 20px; color: #6b7280; font-size: 13px; }
-.tip { background: #fef9c3; border: 1px solid #fde047; border-radius: 10px; padding: 12px 16px; margin: 8px 0; }
+* { box-sizing:border-box; }
+body { margin:0; font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; background:#eef7ef; color:#16211a; }
+a { color:#15803d; }
+.head { background:#14532d; color:#fff; padding:24px 22px; }
+.head h1 { margin:0; font-size:31px; }
+.head h1 i { font-style:normal; color:#fbbf24; }
+.head p { margin:8px 0 0; color:#bbf7d0; max-width:840px; line-height:1.55; }
+.menu { display:flex; flex-wrap:wrap; gap:8px; padding:12px 22px; background:#fff; border-bottom:1px solid #e2e5e9; position:sticky; top:0; z-index:5; }
+.menu a { color:#16211a; text-decoration:none; padding:7px 14px; border-radius:999px; background:#e8ebee; font-size:14px; }
+.menu a.on { background:#14532d; color:#fff; font-weight:700; }
+.page { max-width:1080px; margin:0 auto; padding:22px; }
+.tiles { display:grid; grid-template-columns:repeat(auto-fill,minmax(200px,1fr)); gap:14px; margin-bottom:20px; }
+.tile { background:#fff; border:1px solid #e2e5e9; border-radius:12px; padding:16px; }
+.tile b { display:block; font-size:23px; color:#14532d; }
+.tile span { color:#5b6b60; font-size:13px; }
+.panel { background:#fff; border:1px solid #e2e5e9; border-radius:12px; padding:20px 22px; margin-bottom:20px; }
+.panel h2 { margin:0 0 8px; font-size:20px; color:#14532d; }
+.panel p { line-height:1.6; margin:0 0 10px; }
+.panel p.note { color:#7a8794; font-size:13px; margin:10px 0 0; }
+label { display:block; font-size:14px; margin:12px 0 4px; font-weight:600; }
+input[type=number], input[type=text] { width:100%; padding:10px 12px; border:1px solid #cbd5ce; border-radius:8px; font-size:15px; }
+input[type=range] { width:100%; }
+.cols { display:grid; grid-template-columns:1fr 1fr; gap:20px; }
+@media (max-width:700px) { .cols { grid-template-columns:1fr; } }
+.stripe { display:flex; align-items:center; gap:10px; margin:9px 0; font-size:14px; }
+.stripe label { width:150px; flex-shrink:0; margin:0; font-weight:400; }
+.fill { height:18px; background:#16a34a; border-radius:4px; min-width:4px; }
+.fill.hot { background:#ea580c; }
+.stripe span { color:#37424d; white-space:nowrap; }
+table { width:100%; border-collapse:collapse; font-size:15px; margin-top:8px; }
+th, td { text-align:left; padding:9px 8px; border-bottom:1px solid #e8ebee; }
+th { background:#f0f2f4; }
+.callout { padding:13px 16px; border-radius:10px; font-weight:700; margin-top:14px; line-height:1.5; }
+.callout.good { background:#dcfce7; color:#14532d; }
+.callout.warn { background:#ffedd5; color:#7c2d12; }
+.callout.bad { background:#fee2e2; color:#7f1d1d; }
+.btn { display:inline-block; background:#14532d; color:#fff; font-weight:700; padding:11px 18px; border-radius:9px; border:0; cursor:pointer; font-size:15px; margin:12px 8px 0 0; }
+.btn.alt { background:#fff; color:#14532d; border:1px solid #14532d; }
+.hint { background:#fef9c3; border:1px solid #fde047; border-radius:10px; padding:12px 16px; margin:9px 0; line-height:1.55; }
+.foot { max-width:1080px; margin:0 auto; padding:20px 22px 32px; color:#7a8794; font-size:13px; line-height:1.6; }
+@media (max-width:600px) { .head h1 { font-size:24px; } }
 </style>
 </head>
 <body>
-<!-- rebuilt 2026-11-28 -->
-<header>
-<h1>Rumah<span>Budget</span> — Household Budget Planner</h1>
+<div class="head">
+<h1>Rumah<i>Budget</i> — Household Budget Planner</h1>
 <p>Plan your household budget in minutes: enter your income, set spending by category, check it against the 50/30/20 rule, and see how fast your savings goal is reached. Your numbers stay in your browser — nothing is uploaded.</p>
-</header>
-<nav id="nav"></nav>
-<main id="app"></main>
-<footer>Sample household: a family of four in Jakarta, monthly take-home pay Rp 12,000,000. Figures are editable — change any number and the whole plan updates. The 50/30/20 rule: 50% needs, 30% wants, 20% savings. RumahBudget is an independent budgeting tool, not financial advice.</footer>
+</div>
+<nav class="menu" id="nav"></nav>
+<div class="page" id="app"></div>
+<div class="foot">Sample household: a family of four in Jakarta, monthly take-home pay Rp 12,000,000. Figures are editable — change any number and the whole plan updates. The 50/30/20 rule: 50% needs, 30% wants, 20% savings. RumahBudget is an independent budgeting tool, not financial advice.</div>
 <script>
-var SECTIONS = ["Planner","50/30/20 Rule","Savings Goal","Tips"];
+var PAGES = ["Planner","50/30/20 Rule","Savings Goal","Tips"];
 var CATS = [
- {id:"housing", name:"Housing (rent, bills)", group:"needs", val:3500000},
- {id:"food", name:"Food & groceries", group:"needs", val:2300000},
- {id:"transport", name:"Transport", group:"needs", val:1200000},
- {id:"health", name:"Health & insurance", group:"needs", val:800000},
- {id:"school", name:"School & childcare", group:"needs", val:1000000},
- {id:"fun", name:"Eating out & fun", group:"wants", val:800000},
- {id:"clothes", name:"Clothing & shopping", group:"wants", val:600000},
- {id:"subs", name:"Subscriptions & streaming", group:"wants", val:300000},
- {id:"save", name:"Savings & investing", group:"savings", val:1200000}
+{id:"housing", name:"Housing (rent, bills)", g:"needs", v:3500000},
+{id:"food", name:"Food & groceries", g:"needs", v:2300000},
+{id:"transport", name:"Transport", g:"needs", v:1200000},
+{id:"health", name:"Health & insurance", g:"needs", v:800000},
+{id:"school", name:"School & childcare", g:"needs", v:1000000},
+{id:"fun", name:"Eating out & fun", g:"wants", v:800000},
+{id:"clothes", name:"Clothing & shopping", g:"wants", v:600000},
+{id:"subs", name:"Subscriptions & streaming", g:"wants", v:300000},
+{id:"save", name:"Savings & investing", g:"savings", v:1200000}
 ];
-var state = { income: 12000000, goal: 20000000, goalName: "Emergency fund" };
-CATS.forEach(function(c){ state[c.id] = c.val; });
-function fmt(n){ return "Rp " + n.toLocaleString("en-US"); }
-function total(group){
-  var s = 0; CATS.forEach(function(c){ if (!group || c.group === group) s += state[c.id]; }); return s;
+var S = { income:12000000, goal:20000000, goalName:"Emergency fund" };
+CATS.forEach(function(c){ S[c.id] = c.v; });
+function rp(n){ return "Rp " + Math.round(n).toLocaleString("en-US"); }
+function sum(g){
+  var t = 0; CATS.forEach(function(c){ if (!g || c.g === g) t += S[c.id]; }); return t;
 }
+function pct(n){ return Math.round(n / S.income * 100); }
 function render(){
-  var hash = (location.hash || "#/").replace("#/","");
-  var sec = SECTIONS.indexOf(decodeURIComponent(hash)) >= 0 ? decodeURIComponent(hash) : "Planner";
-  document.getElementById("nav").innerHTML = SECTIONS.map(function(s){
-    return '<a href="#/' + encodeURIComponent(s) + '" class="' + (s === sec ? "active" : "") + '">' + s + '</a>';
+  var hash = (location.hash || "#/").replace("#/", "");
+  var page = PAGES.indexOf(decodeURIComponent(hash)) >= 0 ? decodeURIComponent(hash) : "Planner";
+  document.getElementById("nav").innerHTML = PAGES.map(function(p){
+    return '<a href="#/' + encodeURIComponent(p) + '" class="' + (p === page ? "on" : "") + '">' + p + '</a>';
   }).join("");
   var el = document.getElementById("app");
-  var inc = state.income, spent = total(), left = inc - spent;
-  var needs = total("needs"), wants = total("wants"), sav = total("savings");
-  var pct = function(n){ return Math.round(n / inc * 100); };
-  var summary = '<div class="cards">' +
-    '<div class="card"><b>' + fmt(inc) + '</b><span>Monthly take-home pay</span></div>' +
-    '<div class="card"><b>' + fmt(spent) + '</b><span>Total planned spending</span></div>' +
-    '<div class="card"><b style="color:' + (left >= 0 ? "#14532d" : "#b91c1c") + '">' + fmt(left) + '</b><span>Left over each month</span></div>' +
-    '<div class="card"><b>' + pct(sav) + '%</b><span>Going to savings</span></div></div>';
-  if (sec === "Planner"){
+  var spent = sum(), left = S.income - spent;
+  var needs = sum("needs"), wants = sum("wants"), sav = sum("savings");
+  var cards = '<div class="tiles">' +
+    '<div class="tile"><b>' + rp(S.income) + '</b><span>Monthly take-home pay</span></div>' +
+    '<div class="tile"><b>' + rp(spent) + '</b><span>Total planned spending</span></div>' +
+    '<div class="tile"><b style="color:' + (left >= 0 ? "#14532d" : "#b91c1c") + '">' + rp(left) + '</b><span>Left over each month</span></div>' +
+    '<div class="tile"><b>' + pct(sav) + '%</b><span>Going to savings</span></div></div>';
+  if (page === "Planner"){
     var fields = CATS.map(function(c){
-      return '<label>' + c.name + ' (' + c.group + ') — <span id="v-' + c.id + '">' + fmt(state[c.id]) + '</span></label>' +
-      '<input type="range" min="0" max="5000000" step="50000" value="' + state[c.id] + '" data-cat="' + c.id + '">';
+      return '<label>' + c.name + ' (' + c.g + ') — <span id="amt-' + c.id + '">' + rp(S[c.id]) + '</span></label>' +
+      '<input type="range" min="0" max="5000000" step="50000" value="' + S[c.id] + '" data-cat="' + c.id + '">';
     }).join("");
-    el.innerHTML = summary +
-    '<div class="panel"><h2>Your monthly plan</h2><div class="row"><div>' +
-    '<label>Monthly take-home pay (Rp)</label><input type="number" id="income" value="' + inc + '" step="100000">' + fields +
+    el.innerHTML = cards +
+    '<div class="panel"><h2>Your monthly plan</h2><div class="cols"><div>' +
+    '<label>Monthly take-home pay (Rp)</label><input type="number" id="inc" value="' + S.income + '" step="100000">' + fields +
     '</div><div><h3>Where the money goes</h3>' +
     CATS.map(function(c){
-      var w = Math.max(2, Math.round(state[c.id] / inc * 100));
-      return '<div class="bar-row"><label>' + c.name + '</label><div class="bar' + (c.group === "wants" && state[c.id] > 1000000 ? " warn" : "") + '" style="width:' + w + '%"></div><span>' + pct(state[c.id]) + '%</span></div>';
+      var w = Math.max(2, Math.round(S[c.id] / S.income * 100));
+      var hot = c.g === "wants" && S[c.id] > 1000000 ? " hot" : "";
+      return '<div class="stripe"><label>' + c.name + '</label><div class="fill' + hot + '" style="width:' + w + '%"></div><span>' + pct(S[c.id]) + '%</span></div>';
     }).join("") +
-    '<p class="src">Bars are each category as a share of income. Drag any slider — the summary above updates instantly.</p>' +
-    '<button class="btn" id="reset">Reset to the sample household</button> ' +
-    '<button class="btn" style="background:#fff;color:#14532d;border:1px solid #14532d" id="savebtn">Save my plan (this browser)</button>' +
+    '<p class="note">Bars are each category as a share of income. Drag any slider — the summary above updates instantly.</p>' +
+    '<button class="btn" id="reset">Reset to the sample household</button>' +
+    '<button class="btn alt" id="keep">Save my plan (this browser)</button>' +
     '</div></div></div>' +
-    (left < 0 ? '<div class="verdict bad">Over budget by ' + fmt(-left) + ' a month — trim a want or raise income before the month starts.</div>'
-      : '<div class="verdict good">On track — ' + fmt(left) + ' left over each month.</div>');
-    document.getElementById("income").addEventListener("input", function(e){ state.income = parseInt(e.target.value, 10) || 0; render(); });
+    (left < 0 ? '<div class="callout bad">Over budget by ' + rp(-left) + ' a month — trim a want or raise income before the month starts.</div>'
+      : '<div class="callout good">On track — ' + rp(left) + ' left over each month.</div>');
+    document.getElementById("inc").addEventListener("input", function(e){ S.income = parseInt(e.target.value, 10) || 0; render(); });
     document.querySelectorAll("input[data-cat]").forEach(function(inp){
       inp.addEventListener("input", function(){
-        state[inp.getAttribute("data-cat")] = parseInt(inp.value, 10);
-        document.getElementById("v-" + inp.getAttribute("data-cat")).textContent = fmt(state[inp.getAttribute("data-cat")]);
-        renderSummaryOnly();
+        S[inp.getAttribute("data-cat")] = parseInt(inp.value, 10);
+        document.getElementById("amt-" + inp.getAttribute("data-cat")).textContent = rp(S[inp.getAttribute("data-cat")]);
+        refreshCards();
       });
     });
     document.getElementById("reset").addEventListener("click", function(){
-      state.income = 12000000; CATS.forEach(function(c){ state[c.id] = c.val; }); render();
+      S.income = 12000000; CATS.forEach(function(c){ S[c.id] = c.v; }); render();
     });
-    document.getElementById("savebtn").addEventListener("click", function(){
-      try { localStorage.setItem("rumahbudget", JSON.stringify(state)); alert("Saved in this browser."); } catch(e){ alert("Could not save in this browser."); }
+    document.getElementById("keep").addEventListener("click", function(){
+      try { localStorage.setItem("rumahbudget", JSON.stringify(S)); alert("Saved in this browser."); }
+      catch(e){ alert("Could not save in this browser."); }
     });
-  } else if (sec === "50/30/20 Rule"){
+  } else if (page === "50/30/20 Rule"){
     var n = pct(needs), w = pct(wants), s = pct(sav);
     var ok = n <= 50 && w <= 30 && s >= 20;
-    el.innerHTML = summary +
+    el.innerHTML = cards +
     '<div class="panel"><h2>The 50/30/20 rule</h2><p>Needs at most 50% of take-home pay, wants at most 30%, savings at least 20%.</p>' +
-    '<div class="bar-row"><label>Needs</label><div class="bar' + (n > 50 ? " warn" : "") + '" style="width:' + Math.min(100, n) + '%"></div><span>' + n + '% (target ≤ 50%)</span></div>' +
-    '<div class="bar-row"><label>Wants</label><div class="bar' + (w > 30 ? " warn" : "") + '" style="width:' + Math.min(100, w) + '%"></div><span>' + w + '% (target ≤ 30%)</span></div>' +
-    '<div class="bar-row"><label>Savings</label><div class="bar" style="width:' + Math.min(100, s) + '%"></div><span>' + s + '% (target ≥ 20%)</span></div>' +
-    '<div class="verdict ' + (ok ? "good" : "warn") + '">' + (ok ? "Your plan passes the 50/30/20 rule." : "Your plan breaks the rule — needs " + n + "%, wants " + w + "%, savings " + s + "%. Try moving money from wants to savings.") + '</div></div>' +
+    '<div class="stripe"><label>Needs</label><div class="fill' + (n > 50 ? " hot" : "") + '" style="width:' + Math.min(100, n) + '%"></div><span>' + n + '% (target ≤ 50%)</span></div>' +
+    '<div class="stripe"><label>Wants</label><div class="fill' + (w > 30 ? " hot" : "") + '" style="width:' + Math.min(100, w) + '%"></div><span>' + w + '% (target ≤ 30%)</span></div>' +
+    '<div class="stripe"><label>Savings</label><div class="fill" style="width:' + Math.min(100, s) + '%"></div><span>' + s + '% (target ≥ 20%)</span></div>' +
+    '<div class="callout ' + (ok ? "good" : "warn") + '">' + (ok ? "Your plan passes the 50/30/20 rule." : "Your plan breaks the rule — needs " + n + "%, wants " + w + "%, savings " + s + "%. Try moving money from wants to savings.") + '</div></div>' +
     '<div class="panel"><h2>What counts as what?</h2><table><tr><th>Needs</th><th>Wants</th><th>Savings</th></tr><tr><td>Rent, utilities, groceries, transport, insurance, school fees</td><td>Eating out, streaming, new clothes, holidays, gadgets</td><td>Emergency fund, investing, extra debt payments</td></tr></table></div>';
-  } else if (sec === "Savings Goal"){
+  } else if (page === "Savings Goal"){
     var monthly = Math.max(0, sav + Math.max(0, left));
-    var months = monthly > 0 ? Math.ceil(state.goal / monthly) : 999;
-    el.innerHTML = summary +
+    var months = monthly > 0 ? Math.ceil(S.goal / monthly) : 999;
+    el.innerHTML = cards +
     '<div class="panel"><h2>Savings goal</h2>' +
-    '<label>Goal name</label><input type="text" id="gname" value="' + state.goalName + '">' +
-    '<label>Goal amount (Rp)</label><input type="number" id="gamt" value="' + state.goal + '" step="1000000">' +
-    '<p style="margin-top:16px">You save <b>' + fmt(monthly) + '</b> a month (planned savings plus whatever is left over).</p>' +
-    '<div class="verdict ' + (months <= 12 ? "good" : "warn") + '">"' + state.goalName + '" (' + fmt(state.goal) + ') takes about <b>' + months + ' month' + (months === 1 ? "" : "s") + '</b> at this rate.</div>' +
-    '<p class="src">Tip: an emergency fund of 3–6 months of spending is the first goal most households set.</p></div>';
-    document.getElementById("gname").addEventListener("input", function(e){ state.goalName = e.target.value; });
-    document.getElementById("gamt").addEventListener("input", function(e){ state.goal = parseInt(e.target.value, 10) || 0; render(); });
+    '<label>Goal name</label><input type="text" id="gn" value="' + S.goalName + '">' +
+    '<label>Goal amount (Rp)</label><input type="number" id="ga" value="' + S.goal + '" step="1000000">' +
+    '<p style="margin-top:16px">You save <b>' + rp(monthly) + '</b> a month (planned savings plus whatever is left over).</p>' +
+    '<div class="callout ' + (months <= 12 ? "good" : "warn") + '">"' + S.goalName + '" (' + rp(S.goal) + ') takes about <b>' + months + ' month' + (months === 1 ? "" : "s") + '</b> at this rate.</div>' +
+    '<p class="note">Tip: an emergency fund of 3–6 months of spending is the first goal most households set.</p></div>';
+    document.getElementById("gn").addEventListener("input", function(e){ S.goalName = e.target.value; });
+    document.getElementById("ga").addEventListener("input", function(e){ S.goal = parseInt(e.target.value, 10) || 0; render(); });
   } else {
     el.innerHTML = '<div class="panel"><h2>Budget tips that actually work</h2>' +
-    '<div class="tip"><b>1. Pay yourself first.</b> Move savings out on payday, before spending starts — the sample household saves Rp 1,200,000 this way.</div>' +
-    '<div class="tip"><b>2. Track one month honestly.</b> Most households find 10–15% of spending they did not know about, usually subscriptions and delivery food.</div>' +
-    '<div class="tip"><b>3. Cap the wants.</b> Eating out and shopping are the easiest levers: cutting Rp 300,000 of wants adds Rp 3,600,000 a year to savings.</div>' +
-    '<div class="tip"><b>4. One account per job.</b> Keep a spending account and a savings account — if savings is not visible, it does not get spent.</div>' +
-    '<div class="tip"><b>5. Review monthly, not daily.</b> A 15-minute review at month-end beats daily guilt. Adjust one category at a time.</div></div>' +
+    '<div class="hint"><b>1. Pay yourself first.</b> Move savings out on payday, before spending starts — the sample household saves Rp 1,200,000 this way.</div>' +
+    '<div class="hint"><b>2. Track one month honestly.</b> Most households find 10–15% of spending they did not know about, usually subscriptions and delivery food.</div>' +
+    '<div class="hint"><b>3. Cap the wants.</b> Eating out and shopping are the easiest levers: cutting Rp 300,000 of wants adds Rp 3,600,000 a year to savings.</div>' +
+    '<div class="hint"><b>4. One account per job.</b> Keep a spending account and a savings account — if savings is not visible, it does not get spent.</div>' +
+    '<div class="hint"><b>5. Review monthly, not daily.</b> A 15-minute review at month-end beats daily guilt. Adjust one category at a time.</div></div>' +
     '<div class="panel"><h2>Sample household breakdown</h2><table><tr><th>Category</th><th>Amount</th><th>Share</th></tr>' +
-    CATS.map(function(c){ return '<tr><td>' + c.name + '</td><td>' + fmt(c.val) + '</td><td>' + Math.round(c.val / 12000000 * 100) + '%</td></tr>'; }).join("") +
-    '</table><p class="src">Family of four, Jakarta, take-home pay Rp 12,000,000/month. Change the numbers in the Planner to make it yours.</p></div>';
+    CATS.map(function(c){ return '<tr><td>' + c.name + '</td><td>' + rp(c.v) + '</td><td>' + Math.round(c.v / 12000000 * 100) + '%</td></tr>'; }).join("") +
+    '</table><p class="note">Family of four, Jakarta, take-home pay Rp 12,000,000/month. Change the numbers in the Planner to make it yours.</p></div>';
   }
 }
-function renderSummaryOnly(){
-  var inc = state.income, spent = total(), left = inc - spent;
-  var cards = document.querySelectorAll(".card b");
-  if (cards.length >= 4){
-    cards[1].textContent = fmt(spent);
-    cards[2].textContent = fmt(left);
-    cards[2].style.color = left >= 0 ? "#14532d" : "#b91c1c";
-    cards[3].textContent = Math.round(total("savings") / inc * 100) + "%";
+function refreshCards(){
+  var spent = sum(), left = S.income - spent;
+  var bs = document.querySelectorAll(".tile b");
+  if (bs.length >= 4){
+    bs[1].textContent = rp(spent);
+    bs[2].textContent = rp(left);
+    bs[2].style.color = left >= 0 ? "#14532d" : "#b91c1c";
+    bs[3].textContent = pct(sum("savings")) + "%";
   }
 }
 try {
   var saved = JSON.parse(localStorage.getItem("rumahbudget") || "null");
-  if (saved) { Object.keys(saved).forEach(function(k){ state[k] = saved[k]; }); }
+  if (saved) Object.keys(saved).forEach(function(k){ S[k] = saved[k]; });
 } catch(e){}
 window.addEventListener("hashchange", render);
-render();
-</script>
+render();</script>
 </body>
 </html>
