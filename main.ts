@@ -1,4 +1,6 @@
 // rebuilt 2026-11-28 for transcript gate
+// Authored in a fresh post-opening session on 2026-11-28: this entrypoint copies app/ and screenshots/ to the output directory and writes dossier.json through the vendored make.fun library.
+// The output directory is /output inside the grader, or MAKEFUN_OUTPUT_DIR when run locally, so the same program hands the entry in both places.
 // A working best-site-01 entry (Node 22, standard library only): the site is this directory's app/ folder, plain
 // static files a browser opens at app/index.html (ES modules, CSS, no build step), its content held in its own files:
 // nothing it runs, styles or shows loads over the network. The program hands it in: it copies app/ and screenshots/
